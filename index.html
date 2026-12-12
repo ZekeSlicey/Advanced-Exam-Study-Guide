@@ -2623,7 +2623,10 @@ function openReview(){
     html += '<h2 class="review-sec">'+esc(sec.getAttribute("data-title")||sec.id)+'</h2>';
     qids.forEach(function(qid){
       var q = sec.querySelector('[data-qid="'+qid+'"]');
-      var qt = q ? q.getAttribute("data-qtext") : qid;
+      // Full question text, not the 120-char data-qtext label — the
+      // label cut questions off mid-word on the review sheet
+      // (reported 2026-12-12).
+      var qt = q ? (q.getAttribute("data-qfull") || q.getAttribute("data-qtext")) : qid;
       count++;
       html += '<div class="review-item"><div class="review-q">'+esc(qt)+'</div>'+
         '<div class="review-a">'+esc(answerText(qid))+'</div></div>';
